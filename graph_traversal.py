@@ -38,8 +38,26 @@ def bfs(graph, start, target):
     # - Track parent pointers to reconstruct path
     # - Return path from start to target as a list
     
-    pass
+    visited = {start} # visited nodes
 
+    # current node, path to current node
+    queue = deque([(start, [start])])
+
+    while queue:
+        current, path = queue.popleft()
+
+        # target found
+        if current == target:
+            return path
+        
+        # explore neighbors
+        for neighbor in graph[current]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append((neighbor, path + [neighbor]))
+
+    # no path exists
+    return []
 
 # ============================================================================
 # PART 2: DEPTH-FIRST SEARCH (DFS)
@@ -57,7 +75,14 @@ def dfs(graph, start):
         Set of all user IDs reachable from start (including start itself)
         
     Example:
-        graph = {0: [1, 2], 1: [0, 3], 2: [0], 3: [1], 4: [5], 5: [4]}
+        graph = {
+            0: [1, 2], 
+            1: [0, 3], 
+            2: [0], 
+            3: [1], 
+            4: [5], 
+            5: [4]
+        }
         dfs(graph, 0) returns {0, 1, 2, 3}
     """
     # TODO: Implement DFS
@@ -66,7 +91,26 @@ def dfs(graph, start):
     # - Track visited nodes to avoid infinite loops
     # - Return a set of all reachable user IDs
     
-    pass
+    visited = set() # visited nodes
+    reachable = set() # reachable user IDs
+    stack = [start]
+
+    # using a stack
+    while stack:
+        # remove from top of stack
+        node = stack.pop()
+
+        # mark nodes
+        visited.add(node)
+        reachable.add(node)
+
+        # add unvisited neighbors
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                stack.append(neighbor)
+                # eachable.add(neighbor)
+                
+    return reachable
 
 
 # ============================================================================
